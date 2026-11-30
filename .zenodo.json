@@ -1,0 +1,22 @@
+{
+  "title": "Linear-Fraction Breaks of Log-Concavity in Tree Independence Polynomials: An Affirmative Resolution of Galvin's Question 3.1",
+  "description": "An elementary, self-contained proof answering David Galvin's Question 3.1 (arXiv:2502.10654v2) affirmatively: for every d >= 19 (and d >= 17 with an asymmetric split) and all sufficiently large m, the spherically symmetric tree T(d^m 1^3) breaks log-concavity at an index k <= (1 - c) alpha(T) for an explicit positive constant c > 0. Includes full LaTeX manuscript and independent Python/SymPy verification script.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Kumar, Gaurang"
+    }
+  ],
+  "keywords": [
+    "combinatorics",
+    "graph theory",
+    "independence polynomial",
+    "log-concavity",
+    "trees",
+    "hard-core model",
+    "Galvin Question 3.1"
+  ],
+  "license": "MIT",
+  "access_right": "open"
+}

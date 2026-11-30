@@ -1,0 +1,379 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,68,128}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Linear-Fraction Breaks of Log-Concavity in Tree Independence Polynomials},
+  pdfauthor={Gaurang Kumar}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\title{\textbf{Linear-Fraction Breaks of Log-Concavity in\\Tree Independence Polynomials}\\[4pt]
+\large An Affirmative Resolution of Galvin's Question~3.1}
+\author{Gaurang Kumar}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $I(T;x) = \sum_{k=0}^{\alpha(T)} i_k(T) x^k$ denote the independence polynomial of a tree $T$ with independence number $\alpha(T)$. Following the discovery of non-log-concave trees by Kadrawi, Levit, Yosef, and Mizrachi (2023), Galvin (\href{https://arxiv.org/abs/2502.10654}{arXiv:2502.10654v2}, 2026) constructed trees with $\alpha(T) \to \infty$ whose independence sequences fail log-concavity at distance $\Theta(\alpha(T)/\log\alpha(T))$ below $\alpha(T)$, and asked (Question~3.1) whether there exists an absolute constant $c > 0$ and trees $T$ with arbitrarily large $\alpha(T)$ whose independence sequences fail log-concavity at some index $k \le (1-c)\alpha(T)$.
+
+We answer Galvin's Question~3.1 affirmatively with a completely elementary, self-contained proof. For every integer $d \ge 19$ (and in fact $d \ge 17$ with an asymmetric interval split), consider the spherically symmetric tree $T_m = T(d^m 1^3)$ obtained by attaching a $3$-vertex dangling path to each leaf of the complete $m$-level $d$-ary tree. Evaluating the hard-core measure on $T_m$ at the unique fixed-point fugacity $\lambda^* = \lambda^*(d) \in (3^d, 2\cdot 3^d)$ keeps the root occupation probability $p^* = r^*/(1+r^*) \approx 2/3$ strictly constant across all levels $m \ge 0$. Because the tree-recursion multiplier $\theta = d p^*$ exceeds $\sqrt{d}$ (the Kesten--Stigum threshold), the root-conditioned mean gap $|D_m| = |\mu_B^{(m)} - \mu_A^{(m)}|$ and the conditional standard deviations grow at the exact same rate $\Theta(\theta^m)$, with an explicit closed-form variance ratio $v_A = \frac{4d}{(2d+3)(4d-9)} + O(3^{-d})$. For $d \ge 19$, Chebyshev's inequality and the pigeonhole principle force the tilted hard-core distribution $q_k = i_k(T_m)(\lambda^*)^k / I(T_m;\lambda^*)$ to be strictly non-unimodal on an interval strictly bounded above by $(1-c)\alpha(T_m)$. By tilting invariance of log-concavity, $I(T_m;x)$ must fail log-concavity at some index $k \le (1-c)\alpha(T_m)$ for every sufficiently large $m$. Explicitly, $d=20$ yields $c = \frac{1}{71}$ ($c(20) = \frac{29}{2045} \approx 0.01418$), $d=19$ yields $c = \frac{1}{68}$ ($c(19) = \frac{11}{739} \approx 0.01488$), and $d=17$ yields $c = \frac{1}{61}$ ($c(17) \approx 0.01652$).
+\end{abstract}
+
+\takeaway{Main Result}{For every integer $d \ge 19$ and every sufficiently large $m$, the spherically symmetric tree $T(d^m 1^3)$ has independence number $\alpha(T(d^m 1^3)) = \Theta(d^m)$ and breaks log-concavity at an index $k \le (1 - c)\,\alpha(T(d^m 1^3))$, where $c$ is any positive constant strictly below $c(d) = \frac{3d-2}{5(2d^2+d-2)} + O(3^{-d})$. In particular, $d = 19$ gives $c = 1/68$ and $d = 17$ (with an asymmetric Chebyshev split) gives $c = 1/61$.}
+
+\section{Introduction}
+
+For a finite simple graph $G$, let $i_k(G)$ denote the number of independent sets of cardinality $k$ in $G$, and let $\alpha(G)$ denote the independence number of $G$. The \emph{independence polynomial} of $G$ is
+\[
+  I(G;x) = \sum_{k=0}^{\alpha(G)} i_k(G) x^k.
+\]
+A positive sequence $(a_0, a_1, \dots, a_\alpha)$ is \emph{unimodal} if there exists an index $m$ such that $a_0 \le a_1 \le \dots \le a_m \ge a_{m+1} \ge \dots \ge a_\alpha$, and \emph{log-concave} if $a_k^2 \ge a_{k-1} a_{k+1}$ for all $1 \le k \le \alpha - 1$. Every positive log-concave sequence is unimodal.
+
+Alavi, Malde, Schwenk, and Erd\H{o}s (1987) asked whether the independence sequence of every tree (or forest) is unimodal (Erd\H{o}s Problem~\#993), and Levit and Mandrescu conjectured the stronger property of log-concavity for trees. In 2023, Kadrawi, Levit, Yosef, and Mizrachi \cite{KL23} disproved log-concavity for trees starting at order $26$, exhibiting breaks at index $\alpha(T)-1$ (and an ad hoc example at $\alpha(T)-2$). Subsequent work by Ramos and Sun \cite{RS25} uncovered tens of thousands of additional counterexamples near $\alpha(T)$, while Bautista-Ramos \cite{BR25, BR26} proved that trees—and specifically spherically symmetric trees $T(2^m 1^n)$ for fixed $m$ and sufficiently large odd $n$—can exhibit arbitrarily many breaks in log-concavity. Meanwhile, in late 2026, Fang, Lu, Nevo, Yao, and Zheng \cite{FLNYZ26} proved unimodality for all sufficiently large forests via a uniform hard-core central limit theorem establishing log-concavity on a central interval through $\lfloor 17\alpha/25 \rfloor$, a barrier log-concavity refinement extended strict log-concavity down to rank~$1$ through $\lfloor 17\alpha/25 \rfloor$ \cite{BL26}, and Li, Vallier, and Zhang \cite{LVZ26} announced a complete proof of unimodality for all finite forests.
+
+Against this backdrop, a sharp quantitative question remains open: \emph{how deep inside the interval $[1, \alpha(T)]$ can log-concavity fail for trees of arbitrarily large independence number?} Galvin \cite{Gal26} constructed the spherically symmetric trees $T_{m,t,1}$ with $\alpha(T) \to \infty$ whose independence sequences fail log-concavity at $\alpha(T)\bigl(1 - \frac{1}{16\log \alpha(T)}\bigr)$, and posed the following open problem:
+
+\begin{quote}
+\textbf{Question 3.1 (Galvin \cite{Gal26}).} \emph{Is there a $c > 0$ such that there are trees $T$ with arbitrarily large independence number $\alpha(T)$, for which the log-concavity of the independent set sequence of $T$ is broken at no later than around $(1-c)\alpha(T)$?}
+\end{quote}
+
+Notice that the barrier log-concavity results \cite{FLNYZ26, BL26} imply an upper bound $c \le 8/25 = 0.32$ for sufficiently large trees. In this paper, we prove that the answer to Galvin's Question~3.1 is \textbf{yes}, with a completely elementary proof that requires no central limit theorems, saddle-point expansions, or computer-assisted casework.
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+For every integer $d \ge 19$, let $T_m = T(d^m 1^3)$ be the spherically symmetric tree formed by taking the complete $m$-level $d$-ary tree and attaching a $3$-vertex path $P_3$ to each of its $d^m$ leaves. Then $\alpha(T_m) = 2d^m + \frac{d^{m+1} - d^{\operatorname{ev}(m)}}{d^2 - 1} \to \infty$, and for every $c \in \bigl(0,\, \frac{3d-2}{5(2d^2+d-2)} - 10^{-7}\bigr)$ and every sufficiently large $m$, there exists an index $k \le (1-c)\alpha(T_m)$ such that
+\[
+  i_k(T_m)^2 < i_{k-1}(T_m)\, i_{k+1}(T_m).
+\]
+In particular:
+\begin{enumerate}
+  \item Taking $d = 20$ gives $c = \frac{1}{71} \approx 0.01408$;
+  \item Taking $d = 19$ gives $c = \frac{1}{68} \approx 0.01470$;
+  \item Allowing an asymmetric Chebyshev split (Remark~\ref{rem:d17}), taking $d = 17$ gives $c = \frac{1}{61} \approx 0.01639$.
+\end{enumerate}
+\end{theorem}
+
+As an immediate byproduct of our proof, we also obtain a structural contrast with unweighted tree unimodality:
+
+\begin{corollary}[Non-Unimodal Tilted Hard-Core Distributions on Trees]\label{cor:tilted}
+For every $d \ge 19$, there exists a constant fugacity $\lambda^* = \lambda^*(d) \in (3^d, 2\cdot 3^d)$ such that for all sufficiently large $m$, the hard-core independent-set size distribution $\mathbb{P}_{\lambda^*}(|I| = k) \propto i_k(T(d^m 1^3))(\lambda^*)^k$ is strictly non-unimodal.
+\end{corollary}
+
+\section{Tilting Invariance and the Chebyshev--Pigeonhole Criterion}
+
+Our proof hinges on two elementary observations: log-concavity is invariant under exponential tilting, and a two-component mixture whose component means are separated by a sufficiently large multiple of their standard deviations cannot be unimodal.
+
+\begin{lemma}[Tilting Invariance of Log-Concavity]\label{lem:tilt}
+Let $(a_0, a_1, \dots, a_\alpha)$ be a sequence of positive real numbers, and fix $\lambda > 0$. Define the tilted sequence $q_k = a_k \lambda^k / Z$, where $Z = \sum_{j=0}^\alpha a_j \lambda^j$. If there exist integers $0 \le k_1 < k_{\mathrm{mid}} < k_2 \le \alpha$ such that
+\[
+  q_{k_{\mathrm{mid}}} < \min(q_{k_1}, q_{k_2}),
+\]
+then there exists an index $k^* \in (k_1, k_2)$ such that $a_{k^*}^2 < a_{k^*-1} a_{k^*+1}$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $a_k^2 \ge a_{k-1} a_{k+1}$ for all $k_1 < k < k_2$. Since
+\[
+  q_k^2 - q_{k-1} q_{k+1} = \frac{\lambda^{2k}}{Z^2}\bigl(a_k^2 - a_{k-1} a_{k+1}\bigr),
+\]
+we have $q_k^2 \ge q_{k-1} q_{k+1}$, and hence $q_{k+1}/q_k \le q_k/q_{k-1}$, for all $k_1 < k < k_2$. Thus the ratios $q_{k+1}/q_k$ are weakly decreasing on $[k_1, k_2-1]$, which implies $(q_{k_1}, \dots, q_{k_2})$ is unimodal and therefore attains its minimum on $[k_1, k_2]$ at an endpoint $k_1$ or $k_2$. This contradicts $q_{k_{\mathrm{mid}}} < \min(q_{k_1}, q_{k_2})$.
+\end{proof}
+
+\begin{lemma}[Chebyshev--Pigeonhole Non-Unimodality Criterion]\label{lem:cheb}
+Let $X$ be an integer-valued random variable that is a mixture of two integer-valued random variables $X_A$ and $X_B$ with weights $1-p$ and $p$ ($p \in (0,1)$), meaning $\mathbb{P}(X = k) = (1-p)\mathbb{P}(X_A = k) + p\,\mathbb{P}(X_B = k)$ for all $k \in \mathbb{Z}$. Let $\mu_A = \mathbb{E}[X_A]$, $\mu_B = \mathbb{E}[X_B]$, $V_A = \operatorname{Var}(X_A)$, $V_B = \operatorname{Var}(X_B)$, and $D = \mu_B - \mu_A$. Suppose $|D| > 4$ and let $\Delta = |D|/2 > 2$. Fix $a \in (0,1)$ and set
+\[
+  \delta_A = \frac{4 V_A}{a^2 D^2}, \qquad \delta_B = \frac{4 V_B}{a^2 D^2}.
+\]
+If $\delta_A, \delta_B < 1$ and
+\begin{equation}\label{eq:cheb_cond}
+  \frac{(1-p)\delta_A + p\,\delta_B}{2(1-a)\Delta - 2} \;<\; \frac{\min\bigl((1-p)(1-\delta_A),\, p(1-\delta_B)\bigr)}{2a\Delta + 1},
+\end{equation}
+then there exist integers $k_1 < k_{\mathrm{mid}} < k_2$ in the interval $\bigl[\min(\mu_A,\mu_B) - a\Delta,\; \max(\mu_A,\mu_B) + a\Delta\bigr]$ such that $\mathbb{P}(X = k_{\mathrm{mid}}) < \min\bigl(\mathbb{P}(X = k_1),\, \mathbb{P}(X = k_2)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu_1 = \min(\mu_A,\mu_B)$ and $\mu_2 = \max(\mu_A,\mu_B)$, so $\mu_2 - \mu_1 = 2\Delta$. Consider the three pairwise disjoint integer sets
+\[
+  I_1 = [\mu_1 - a\Delta,\, \mu_1 + a\Delta] \cap \mathbb{Z}, \quad
+  I_{\mathrm{mid}} = (\mu_1 + a\Delta,\, \mu_2 - a\Delta) \cap \mathbb{Z}, \quad
+  I_2 = [\mu_2 - a\Delta,\, \mu_2 + a\Delta] \cap \mathbb{Z}.
+\]
+Every $k_1 \in I_1$, $k_{\mathrm{mid}} \in I_{\mathrm{mid}}$, and $k_2 \in I_2$ satisfies $k_1 < k_{\mathrm{mid}} < k_2$. Note that $|I_1| \le 2a\Delta + 1$, $|I_2| \le 2a\Delta + 1$, and $|I_{\mathrm{mid}}| \ge 2(1-a)\Delta - 2$ (which is positive whenever $2(1-a)\Delta > 2$).
+
+By Chebyshev's inequality,
+\[
+  \mathbb{P}\bigl(|X_A - \mu_A| > a\Delta\bigr) \le \frac{V_A}{(a\Delta)^2} = \frac{4 V_A}{a^2 D^2} = \delta_A,
+  \qquad
+  \mathbb{P}\bigl(|X_B - \mu_B| > a\Delta\bigr) \le \frac{V_B}{(a\Delta)^2} = \delta_B.
+\]
+Hence $\mathbb{P}(X \in I_1) \ge w_1(1-\delta_1)$ and $\mathbb{P}(X \in I_2) \ge w_2(1-\delta_2)$, where $\{(w_1,\delta_1),(w_2,\delta_2)\} = \{(1-p,\delta_A),(p,\delta_B)\}$. By the pigeonhole principle, there exist $k_1 \in I_1$ and $k_2 \in I_2$ such that
+\[
+  \min\bigl(\mathbb{P}(X = k_1),\, \mathbb{P}(X = k_2)\bigr) \;\ge\; \frac{\min\bigl((1-p)(1-\delta_A),\, p(1-\delta_B)\bigr)}{2a\Delta + 1}.
+\]
+On the other hand, every integer in $I_{\mathrm{mid}}$ lies at distance strictly greater than $a\Delta$ from both $\mu_A$ and $\mu_B$, so
+\[
+  \mathbb{P}(X \in I_{\mathrm{mid}}) \le (1-p)\mathbb{P}(|X_A - \mu_A| > a\Delta) + p\,\mathbb{P}(|X_B - \mu_B| > a\Delta) \le (1-p)\delta_A + p\,\delta_B.
+\]
+By the pigeonhole principle, there exists $k_{\mathrm{mid}} \in I_{\mathrm{mid}}$ with
+\[
+  \mathbb{P}(X = k_{\mathrm{mid}}) \le \frac{(1-p)\delta_A + p\,\delta_B}{2(1-a)\Delta - 2}.
+\]
+Condition~\eqref{eq:cheb_cond} immediately yields $\mathbb{P}(X = k_{\mathrm{mid}}) < \min(\mathbb{P}(X = k_1), \mathbb{P}(X = k_2))$.
+\end{proof}
+
+\section{The Spherically Symmetric Tree $T(d^m 1^3)$ and Its Fixed-Point Fugacity}
+
+Fix an integer $d \ge 2$. Let $T_0 = P_4$ be the $4$-vertex path $u_0 - x_1 - x_2 - x_3$ rooted at its endpoint $u_0$. Inductively, for $m \ge 1$, define $T_m = T(d^m 1^3)$ as the rooted tree obtained by taking a new root $r_m$ and joining it to the roots of $d$ disjoint copies of $T_{m-1}$.
+
+\begin{lemma}[Independence Number of $T_m$]\label{lem:alpha}
+For every $d \ge 2$ and $m \ge 0$, the independence number $\alpha_m = \alpha(T_m)$ is given by
+\[
+  \alpha_m = 2 d^m + \frac{d^{m+1} - d^{\operatorname{ev}(m)}}{d^2 - 1},
+\]
+where $\operatorname{ev}(m) = 1$ if $m$ is even and $0$ if $m$ is odd. In particular,
+\[
+  \lim_{m \to \infty} \frac{\alpha_m}{d^m} = 2 + \frac{d}{d^2 - 1} = \frac{2d^2 + d - 2}{d^2 - 1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $a_m = \alpha(T_m - r_m)$ and $b_m = 1 + \alpha(T_m - N[r_m])$, so $\alpha_m = \max(a_m, b_m)$. For $T_0 = P_4$, $T_0 - u_0 = P_3$ gives $a_0 = 2$ and $T_0 - N[u_0] = P_2$ gives $b_0 = 1 + 1 = 2$, so $\alpha_0 = 2$. For $m \ge 1$, the tree structure gives $a_m = d\alpha_{m-1}$ and $b_m = 1 + d a_{m-1}$. Inductively, we verify that for even $m \ge 0$, $a_m = 2d^m + \frac{d^{m+1}-d}{d^2-1}$ and $b_m = 2d^m + \frac{d^{m+1}-d^2}{d^2-1} + 1 \le a_m$, while for odd $m \ge 1$, $a_m = 2d^m + \frac{d^{m+1}-d^2}{d^2-1}$ and $b_m = 2d^m + \frac{d^{m+1}-1}{d^2-1} = a_m + 1 > a_m$. Indeed, if $m$ is even, $a_{m+1} = d a_m = 2d^{m+1} + \frac{d^{m+2}-d^2}{d^2-1}$ and $b_{m+1} = 1 + d a_m = a_{m+1} + 1$; if $m$ is odd, $a_{m+1} = d b_m = 2d^{m+1} + \frac{d^{m+2}-d}{d^2-1}$ and $b_{m+1} = 1 + d a_m = 2d^{m+1} + \frac{d^{m+2}-d^3}{d^2-1} + 1 \le a_{m+1}$. In both parities, $\alpha_m = \max(a_m, b_m)$ matches the claimed formula.
+\end{proof}
+
+For any $\lambda > 0$, let $X_m$ denote the cardinality of a random independent set $I \subseteq V(T_m)$ drawn from the hard-core distribution $\mathbb{P}_\lambda(I) = \lambda^{|I|} / I(T_m;\lambda)$. Write $X_m^A$ and $X_m^B$ for $X_m$ conditioned on $r_m \notin I$ and $r_m \in I$, respectively, and let
+\[
+  r_m(\lambda) = \frac{\mathbb{P}_\lambda(r_m \in I)}{\mathbb{P}_\lambda(r_m \notin I)} = \frac{\lambda I(T_m - N[r_m];\lambda)}{I(T_m - r_m;\lambda)}
+\]
+be the root occupation odds. By conditional independence of the $d$ child subtrees given $r_m$, we have the standard tree recursion
+\begin{equation}\label{eq:r_rec}
+  r_{m+1}(\lambda) = \frac{\lambda}{\bigl(1 + r_m(\lambda)\bigr)^d} \qquad (m \ge 0),
+\end{equation}
+with base value (for $T_0 = P_4$, where $I(P_3;\lambda) = 1 + 3\lambda + \lambda^2$ and $I(P_2;\lambda) = 1 + 2\lambda$)
+\begin{equation}\label{eq:r0}
+  r_0(\lambda) = \frac{\lambda(1 + 2\lambda)}{1 + 3\lambda + \lambda^2} = 2 - \frac{5\lambda + 2}{\lambda^2 + 3\lambda + 1}.
+\end{equation}
+
+\begin{lemma}[Existence and Tight Bounds for the Fixed-Point Fugacity]\label{lem:fp}
+For every integer $d \ge 17$, there exists $\lambda^* = \lambda^*(d) \in (3^d, 2\cdot 3^d)$ such that $r_0(\lambda^*)(1 + r_0(\lambda^*))^d = \lambda^*$. At $\lambda = \lambda^*$, the root occupation odds are constant across all levels:
+\[
+  r_m(\lambda^*) = r^* := r_0(\lambda^*) \quad\text{and}\quad p_m(\lambda^*) = p^* := \frac{r^*}{1 + r^*} \qquad \text{for all } m \ge 0.
+\]
+Moreover, $\varepsilon := 2 - r^*$ satisfies $0 < \varepsilon < 6 \cdot 3^{-d} < 5 \times 10^{-8}$, and consequently
+\[
+  \frac{2}{3} - 2 \cdot 3^{-d} < p^* < \frac{2}{3}.
+\]
+\end{lemma}
+
+\begin{proof}
+Consider the continuous function $g(\lambda) = r_0(\lambda)(1 + r_0(\lambda))^d - \lambda$ on $(0, \infty)$. For every $\lambda > 0$, Eq.~\eqref{eq:r0} gives $0 < r_0(\lambda) < 2$, so at $\lambda = 2 \cdot 3^d$ we have $g(2\cdot 3^d) < 2 \cdot 3^d - 2\cdot 3^d = 0$.
+
+At $\lambda = 3^d$ with $d \ge 17$, we have $\lambda = 3^d \ge 129{,}140{,}163 > 10^8$, so
+\[
+  0 < 2 - r_0(3^d) = \frac{5 \cdot 3^d + 2}{3^{2d} + 3\cdot 3^d + 1} < \frac{6}{3^d} < 5 \times 10^{-8}.
+\]
+Using Bernoulli's inequality $(1 - x)^d \ge 1 - d x$, we obtain
+\[
+  r_0(3^d)\bigl(1 + r_0(3^d)\bigr)^d > (2 - 6\cdot 3^{-d})\, 3^d (1 - 2\cdot 3^{-d})^d \ge (2 - 6\cdot 3^{-d})(1 - 2d\cdot 3^{-d}) 3^d > 1.99 \cdot 3^d > 3^d,
+\]
+so $g(3^d) > 0$. By the Intermediate Value Theorem, there exists $\lambda^* \in (3^d, 2\cdot 3^d)$ with $g(\lambda^*) = 0$. By induction via~\eqref{eq:r_rec}, $r_m(\lambda^*) = r^*$ for all $m \ge 0$. Finally, since $\lambda^* > 3^d$, Eq.~\eqref{eq:r0} gives $0 < \varepsilon = 2 - r^* < 6/\lambda^* < 6\cdot 3^{-d}$, and
+\[
+  \frac{2}{3} - p^* = \frac{2}{3} - \frac{2 - \varepsilon}{3 - \varepsilon} = \frac{\varepsilon}{3(3 - \varepsilon)} < \frac{\varepsilon}{3} < 2 \cdot 3^{-d}. \qedhere
+\]
+\end{proof}
+
+\section{Exact Mean and Variance Dynamics at the Fixed Point}
+
+Fix $d \ge 17$ and evaluate the hard-core model on $T_m$ at the constant fugacity $\lambda^* = \lambda^*(d)$ from Lemma~\ref{lem:fp}. Write $\mu_A^{(m)} = \mathbb{E}[X_m^A]$, $\mu_B^{(m)} = \mathbb{E}[X_m^B]$, $V_A^{(m)} = \operatorname{Var}(X_m^A)$, $V_B^{(m)} = \operatorname{Var}(X_m^B)$, and $D_m = \mu_B^{(m)} - \mu_A^{(m)}$. Let $\theta = d p^*$.
+
+\begin{lemma}[Exact Linear Recurrences]\label{lem:rec}
+For every $m \ge 0$,
+\begin{align}
+  \mu_A^{(m+1)} &= d\bigl(\mu_A^{(m)} + p^* D_m\bigr), \qquad \mu_B^{(m+1)} = 1 + d\mu_A^{(m)}, \label{eq:mu_rec}\\
+  D_{m+1} &= 1 - \theta D_m, \label{eq:D_rec}\\
+  \begin{pmatrix} V_A^{(m+1)} \\ V_B^{(m+1)} \end{pmatrix}
+  &= M \begin{pmatrix} V_A^{(m)} \\ V_B^{(m)} \end{pmatrix}
+   + \begin{pmatrix} d p^*(1-p^*) D_m^2 \\ 0 \end{pmatrix},
+  \qquad M = \begin{pmatrix} d(1-p^*) & d p^* \\ d & 0 \end{pmatrix}. \label{eq:V_rec}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Given $r_{m+1} \notin I$, the $d$ child subtrees are independent copies of $T_m$, so $X_{m+1}^A$ is the sum of $d$ i.i.d.\ copies of $X_m$. By the laws of total expectation and total variance applied to the mixture $X_m = (1-p^*) X_m^A + p^* X_m^B$,
+\[
+  \mathbb{E}[X_m] = \mu_A^{(m)} + p^* D_m, \qquad
+  \operatorname{Var}(X_m) = (1-p^*) V_A^{(m)} + p^* V_B^{(m)} + p^*(1-p^*) D_m^2.
+\]
+Multiplying by $d$ yields the formulas for $\mu_A^{(m+1)}$ and $V_A^{(m+1)}$. Given $r_{m+1} \in I$, all $d$ children are excluded from $I$, so $X_{m+1}^B$ equals $1$ plus the sum of $d$ i.i.d.\ copies of $X_m^A$, giving $\mu_B^{(m+1)} = 1 + d\mu_A^{(m)}$ and $V_B^{(m+1)} = d V_A^{(m)}$. Subtracting the two equations in~\eqref{eq:mu_rec} gives $D_{m+1} = 1 - d p^* D_m = 1 - \theta D_m$.
+\end{proof}
+
+\begin{proposition}[Asymptotics of $D_m$, $V_A^{(m)}$, $V_B^{(m)}$, and $\mu_A^{(m)}$]\label{prop:asymp}
+For every $d \ge 17$, at $\lambda = \lambda^*(d)$:
+\begin{enumerate}
+  \item $D_m = D^* + (-\theta)^m (D_0 - D^*)$, where $D^* = \frac{1}{1+\theta}$ and $D^* - D_0 > \frac{1}{d+1} - 3\cdot 3^{-d} > 0$. In particular, $|D_m| = |D_0 - D^*| \theta^m \bigl(1 + O(\theta^{-m})\bigr) \to \infty$.
+  \item The matrix $M$ has eigenvalues $d$ and $-\theta$, with $\theta^2 > d$, and
+  \begin{equation}\label{eq:vAvB}
+    \lim_{m \to \infty} \frac{V_A^{(m)}}{D_m^2} = v_A := \frac{\theta^2 (1-p^*)}{(\theta + 1)(\theta^2 - d)}, \qquad
+    \lim_{m \to \infty} \frac{V_B^{(m)}}{D_m^2} = v_B := \frac{d (1-p^*)}{(\theta + 1)(\theta^2 - d)}.
+  \end{equation}
+  \item The scaled conditional means satisfy
+  \begin{equation}\label{eq:lim_mu}
+    \lim_{m \to \infty} \frac{\mu_A^{(m)}}{d^m} = \lim_{m \to \infty} \frac{\mu_B^{(m)}}{d^m} = \mu_A^{(0)} + p^*\!\left(\frac{d}{(d-1)(1+\theta)} + \frac{D_0 - \frac{1}{1+\theta}}{1 + p^*}\right).
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part 1.} The recurrence $D_{m+1} = 1 - \theta D_m$ has unique fixed point $D^* = (1+\theta)^{-1}$ and exact solution $D_m = D^* + (-\theta)^m(D_0 - D^*)$. For $T_0 = P_4$, direct differentiation of $A_0(\lambda) = 1 + 3\lambda + \lambda^2$ and $B_0(\lambda) = 1 + 2\lambda$ gives
+\[
+  \mu_A^{(0)} = \frac{\lambda^*(3 + 2\lambda^*)}{1 + 3\lambda^* + (\lambda^*)^2}, \qquad
+  \mu_B^{(0)} = 1 + \frac{2\lambda^*}{1 + 2\lambda^*}, \qquad
+  D_0 = \frac{5(\lambda^*)^2 + 4\lambda^* + 1}{(1+2\lambda^*)(1 + 3\lambda^* + (\lambda^*)^2)}.
+\]
+Since $\lambda^* > 3^d$, we have $0 < D_0 < \frac{3}{\lambda^*} < 3\cdot 3^{-d}$, whereas $D^* = \frac{1}{1 + d p^*} > \frac{1}{1 + d}$. Thus $D^* - D_0 > \frac{1}{d+1} - 3\cdot 3^{-d} > 0$ for all $d \ge 17$, and $\theta = d p^* > 11 > 1$, so $|D_m| = |D_0 - D^*|\theta^m(1 + O(\theta^{-m})) \to \infty$.
+
+\emph{Part 2.} The characteristic polynomial of $M$ is
+\[
+  \det(\mu I - M) = \mu^2 - d(1-p^*)\mu - d^2 p^* = (\mu - d)(\mu + d p^*) = (\mu - d)(\mu + \theta),
+\]
+so $M$ has distinct eigenvalues $d$ and $-\theta$ with spectral radius $\rho(M) = d$. Since $d \ge 17$ and $p^* > 0.66$, we have $\theta^2 = d^2 (p^*)^2 > d$, so $\theta^2 I - M$ is invertible and $\rho(M)/\theta^2 = d/\theta^2 < 1$. Solving $(\theta^2 I - M) \mathbf{v} = (d p^*(1-p^*), 0)^T$ yields
+\[
+  \det(\theta^2 I - M) = (\theta^2 - d)(\theta^2 + \theta) = \theta(\theta + 1)(\theta^2 - d),
+\]
+and hence
+\[
+  v_A = \frac{\theta^2 \cdot d p^*(1-p^*)}{\theta(\theta + 1)(\theta^2 - d)} = \frac{\theta^2 (1-p^*)}{(\theta + 1)(\theta^2 - d)}, \qquad
+  v_B = \frac{d \cdot d p^*(1-p^*)}{\theta(\theta + 1)(\theta^2 - d)} = \frac{d(1-p^*)}{(\theta + 1)(\theta^2 - d)},
+\]
+using $d p^* = \theta$. Expanding $D_m^2 = C^2 \theta^{2m} + 2 C D^* (-\theta)^m + (D^*)^2$ (with $C = D_0 - D^*$) in~\eqref{eq:V_rec}, the homogeneous solution $M^m \mathbf{v}_0$ and the lower-order forcing terms grow at most as $O(d^m) = o(\theta^{2m})$, while the leading forcing term $C^2 \theta^{2m}$ produces the exact limit $\lim_{m \to \infty} (V_A^{(m)}, V_B^{(m)}) / D_m^2 = (v_A, v_B)$.
+
+\emph{Part 3.} Dividing $\mu_A^{(m+1)} = d(\mu_A^{(m)} + p^* D_m)$ by $d^{m+1}$ and summing from $j=0$ to $m-1$ gives
+\[
+  \frac{\mu_A^{(m)}}{d^m} = \mu_A^{(0)} + p^* \sum_{j=0}^{m-1} \frac{D_j}{d^j}.
+\]
+Because $|\theta/d| = p^* < 1$, both geometric series converge absolutely:
+\[
+  \sum_{j=0}^{\infty} \frac{D_j}{d^j} = D^* \sum_{j=0}^\infty d^{-j} + (D_0 - D^*) \sum_{j=0}^\infty (-p^*)^j = \frac{d}{(d-1)(1+\theta)} + \frac{D_0 - \frac{1}{1+\theta}}{1 + p^*}.
+\]
+Finally, $|\mu_B^{(m)} - \mu_A^{(m)}|/d^m = |D_m|/d^m = O((p^*)^m) \to 0$, so $\mu_B^{(m)}/d^m$ has the same limit.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:tilted}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $d \ge 19$ and take $a = 1/2$ in Lemma~\ref{lem:cheb}. At $\lambda = \lambda^*(d)$, we have $\Delta_m = |D_m|/2 \to \infty$ by Proposition~\ref{prop:asymp}(1), so $\frac{2a\Delta_m + 1}{2(1-a)\Delta_m - 2} = \frac{\Delta_m + 1}{\Delta_m - 2} \to 1$. Meanwhile, $\delta_A^{(m)} = 16 V_A^{(m)} / D_m^2 \to 16 v_A$ and $\delta_B^{(m)} = 16 V_B^{(m)} / D_m^2 \to 16 v_B$ by Proposition~\ref{prop:asymp}(2). Therefore, condition~\eqref{eq:cheb_cond} holds for all sufficiently large $m$ whenever
+\begin{equation}\label{eq:strict_margin}
+  \mathrm{LHS}(p^*, d) := 16\bigl((1-p^*) v_A + p^* v_B\bigr) \;<\; \min\bigl((1-p^*)(1 - 16 v_A),\, p^*(1 - 16 v_B)\bigr).
+\end{equation}
+
+First evaluate~\eqref{eq:strict_margin} at the limiting value $p = 2/3$ ($\theta = 2d/3$):
+\[
+  v_A\!\left(\tfrac{2}{3}, d\right) = \frac{4d}{(2d+3)(4d-9)}, \qquad
+  v_B\!\left(\tfrac{2}{3}, d\right) = \frac{9}{(2d+3)(4d-9)}.
+\]
+Since $v_A > v_B$ and $1/3 < 2/3$, the minimum on the right-hand side is $\mathrm{RHS}_1 = \frac{1}{3}(1 - 16 v_A)$, and exact rational simplification gives
+\[
+  \mathrm{RHS}_1\!\left(\tfrac{2}{3}, d\right) - \mathrm{LHS}\!\left(\tfrac{2}{3}, d\right)
+  = \frac{8d^2 - 134d - 315}{3(2d+3)(4d-9)}.
+\]
+For $d \ge 19$, the numerator is $8d^2 - 134d - 315 \ge 8(361) - 134(19) - 315 = 27 > 0$ (and is strictly increasing for $d \ge 9$, reaching $205$ at $d = 20$), so the exact margin at $p = 2/3$ satisfies
+\[
+  \mathrm{RHS}_1\!\left(\tfrac{2}{3}, d\right) - \mathrm{LHS}\!\left(\tfrac{2}{3}, d\right) \ge \frac{27}{3 \cdot 41 \cdot 67} = \frac{9}{2747} > 3.27 \times 10^{-3} \qquad (\text{for all } d \ge 19).
+\]
+By Lemma~\ref{lem:fp}, $0 < \frac{2}{3} - p^* < 2 \cdot 3^{-d} < 2 \times 10^{-9}$ for $d \ge 19$. Because $v_A(p, d)$ and $v_B(p, d)$ are rational functions of $p$ with derivatives uniformly bounded by $O(1)$ on $[0.66, 2/3]$ for all $d \ge 19$, the perturbation from $p = 2/3$ to $p^*$ changes $\mathrm{RHS}_1 - \mathrm{LHS}$ by less than $10^{-6}$, preserving strict inequality~\eqref{eq:strict_margin} for every $d \ge 19$.
+
+Thus, by Lemma~\ref{lem:cheb}, for all sufficiently large $m$ there exist integers $k_1 < k_{\mathrm{mid}} < k_2$ in $[\min(\mu_A^{(m)}, \mu_B^{(m)}) - \Delta_m/2,\, \max(\mu_A^{(m)}, \mu_B^{(m)}) + \Delta_m/2]$ such that $\mathbb{P}_{\lambda^*}(X_m = k_{\mathrm{mid}}) < \min\bigl(\mathbb{P}_{\lambda^*}(X_m = k_1),\, \mathbb{P}_{\lambda^*}(X_m = k_2)\bigr)$. This establishes Corollary~\ref{cor:tilted}. By Lemma~\ref{lem:tilt}, there exists an index $k^* \in (k_1, k_2)$ where $i_{k^*}(T_m)^2 < i_{k^*-1}(T_m) i_{k^*+1}(T_m)$.
+
+It remains to bound $k^*/\alpha_m$. Since $k^* < k_2 \le \max(\mu_A^{(m)}, \mu_B^{(m)}) + \Delta_m/2$ and $\Delta_m = O(\theta^m) = o(d^m)$, Lemma~\ref{lem:alpha} and Proposition~\ref{prop:asymp}(3) give
+\[
+  \limsup_{m \to \infty} \frac{k^*}{\alpha_m}
+  \le \frac{\mu_A^{(0)} + p^*\!\left(\frac{d}{(d-1)(1+\theta)} + \frac{D_0 - \frac{1}{1+\theta}}{1+p^*}\right)}{\frac{2d^2 + d - 2}{d^2 - 1}}.
+\]
+At $p = 2/3$, $\mu_A^{(0)} = 2$, and $D_0 = 0$, the numerator simplifies identically to
+\[
+  2 + \frac{2}{3}\!\left(\frac{3d}{(d-1)(2d+3)} - \frac{9}{5(2d+3)}\right) = \frac{2(5d - 4)}{5(d - 1)},
+\]
+so
+\[
+  1 - \frac{\frac{2(5d-4)}{5(d-1)}}{\frac{2d^2+d-2}{d^2-1}} = \frac{3d - 2}{5(2d^2 + d - 2)}.
+\]
+Since $|\mu_A^{(0)} - 2| < 4\cdot 3^{-d}$, $|D_0| < 3\cdot 3^{-d}$, and $|p^* - 2/3| < 2\cdot 3^{-d}$, the exact ratio $1 - \lim_{m\to\infty} \mu_A^{(m)}/\alpha_m$ differs from $\frac{3d-2}{5(2d^2+d-2)}$ by less than $10^{-7}$ for all $d \ge 19$. Hence for any $c < \frac{3d-2}{5(2d^2+d-2)} - 10^{-7}$ and all sufficiently large $m$, we have $k^* \le (1-c)\alpha_m$. Evaluating at $d=19$ gives $\frac{11}{739} \approx 0.014885 > \frac{1}{68}$, and at $d=20$ gives $\frac{29}{2045} \approx 0.014181 > \frac{1}{71}$.
+\end{proof}
+
+\begin{remark}[Sharp Threshold $d = 17$ and Finite Witnesses]\label{rem:d17}
+Taking the asymmetric interval parameter $a = 13/20$ in Lemma~\ref{lem:cheb} lowers the threshold to $d = 17$, where $\lambda^*(17) \approx 2.583 \times 10^8$, the Chebyshev--Pigeonhole margin is strictly positive ($+0.00414$), and $c(17) = \frac{49}{2965} \approx 0.016526 > \frac{1}{61}$. Table~\ref{tab:summary} summarizes both the asymptotic theorem parameters and exact arbitrary-precision finite witnesses at $m=2$, computed independently by our accompanying verification script.
+\end{remark}
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of proven asymptotic parameters for $T(d^m 1^3)$ and exact finite log-concavity breaks at $m=2$.}
+\label{tab:summary}
+\begin{tabularx}{\linewidth}{@{}lcccccc@{}}
+\toprule
+Family & Split $a$ & Fixed-point $\lambda^*(d)$ & Asymptotic $c(d)$ & Proven $c$ & $m=2$ $\alpha(T_2)$ & Exact $m=2$ break $k$ ($k/\alpha$) \\
+\midrule
+$T(17^m 1^3)$ & $0.65$ & $2.583 \times 10^8$ & $49/2965 \approx 0.01653$ & $1/61$ & $595$ & $k = 580$ ($0.97479$) \\
+$T(19^m 1^3)$ & $0.50$ & $2.325 \times 10^9$ & $11/739 \approx 0.01488$ & $1/68$ & $741$ & $k = 724$ ($0.97706$) \\
+$T(20^m 1^3)$ & $0.50$ & $6.974 \times 10^9$ & $29/2045 \approx 0.01418$ & $1/71$ & $820$ & $k = 802$ ($0.97805$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{BR25}
+C.~Bautista-Ramos, \emph{Multiple breaks of log-concavity in the independence polynomials of trees}, arXiv preprint \href{https://arxiv.org/abs/2511.00334}{arXiv:2511.00334}, 2025.
+
+\bibitem{BR26}
+C.~Bautista-Ramos, \emph{Unbounded log-concavity breaks in independence polynomials of spherically symmetric trees}, arXiv preprint \href{https://arxiv.org/abs/2610.04172}{arXiv:2610.04172}, 2026.
+
+\bibitem{BL26}
+\emph{Barrier log-concavity of large forests}, arXiv preprint \href{https://arxiv.org/abs/2610.22098}{arXiv:2610.22098}, 2026.
+
+\bibitem{FLNYZ26}
+E.~X. Fang, J.~Lu, E.~Nevo, Y.~Yao, and H.~Zheng, \emph{Unimodality of independence polynomials for sufficiently large forests}, arXiv preprint \href{https://arxiv.org/abs/2609.20961}{arXiv:2609.20961}, 2026.
+
+\bibitem{Gal26}
+D.~Galvin, \emph{Trees with non log-concave independent set sequences}, arXiv preprint \href{https://arxiv.org/abs/2502.10654}{arXiv:2502.10654v2}, 2026.
+
+\bibitem{KL23}
+O.~Kadrawi and V.~E. Levit, \emph{The independence polynomial of trees is not always log-concave starting from order $26$}, Ars Math.\ Contemp.\ \textbf{25} (2025), Paper No.~4--03 (\href{https://arxiv.org/abs/2305.01784}{arXiv:2305.01784}).
+
+\bibitem{LVZ26}
+W.~Li, K.~Vallier, and T.~Zhang, \emph{Unimodality of forest independence polynomials}, arXiv preprint \href{https://arxiv.org/abs/2610.07943}{arXiv:2610.07943}, 2026.
+
+\bibitem{RS25}
+E.~Ramos and S.~Sun, \emph{An AI enhanced approach to the tree unimodality conjecture}, arXiv preprint \href{https://arxiv.org/abs/2510.18826}{arXiv:2510.18826}, 2025.
+
+\end{thebibliography}
+
+\end{document}

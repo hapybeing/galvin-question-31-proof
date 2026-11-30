@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use or cite this proof, please cite it using these metadata."
+type: software
+title: "Linear-Fraction Breaks of Log-Concavity in Tree Independence Polynomials: An Affirmative Resolution of Galvin's Question 3.1"
+authors:
+  - family-names: "Kumar"
+    given-names: "Gaurang"
+    email: "gaurangk.inbox@gmail.com"
+date-released: "2026-12-01"
+version: "1.0.0"
+license: "MIT"
+repository-code: "https://github.com/hapybeing/galvin-question-31-proof"
+keywords:
+  - "independence polynomial"
+  - "log-concavity"
+  - "trees"
+  - "spherically symmetric trees"
+  - "hard-core model"
+  - "Galvin Question 3.1"
