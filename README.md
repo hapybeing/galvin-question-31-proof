@@ -1,5 +1,7 @@
 # Linear-Fraction Breaks of Log-Concavity in Tree Independence Polynomials
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24695383.svg)](https://doi.org/10.5281/zenodo.24695383)
+
 **An Affirmative Resolution of David Galvin's Question 3.1 (`arXiv:2502.10654v2`)**
 
 **Author:** Gaurang Kumar
@@ -30,6 +32,10 @@ We answer Question 3.1 affirmatively with a completely elementary, self-containe
 pip install sympy
 python3 verify_galvin_q31.py
 ```
+
+## Citation
+
+> Kumar, G. (2026). *Linear-Fraction Breaks of Log-Concavity in Tree Independence Polynomials: An Affirmative Resolution of Galvin's Question 3.1* (Version v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.24695383
 
 ## License
 

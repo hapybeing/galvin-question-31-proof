@@ -8,6 +8,7 @@ authors:
     email: "gaurangk.inbox@gmail.com"
 date-released: "2026-12-01"
 version: "1.0.0"
+doi: "10.5281/zenodo.24695383"
 license: "MIT"
 repository-code: "https://github.com/hapybeing/galvin-question-31-proof"
 keywords:
